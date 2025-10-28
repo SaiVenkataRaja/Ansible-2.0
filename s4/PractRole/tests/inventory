@@ -1,0 +1,8 @@
+localhost
+
+[webservs]
+ubuntu01 ansible_host=172.31.16.76 ansible_user=ubuntu ansible_ssh_private_key_file=~/folder1/s4/PractRole/files/Target.pem
+ubuntu02-Demo ansible_host=172.31.22.203 ansible_user=ubuntu ansible_ssh_private_key_file=~/folder1/s4/PractRole/files/Demo.pem
+
+[dbservs]
+amzLinux01 ansible_host=172.31.24.83 ansible_user=ec2-user ansible_ssh_private_key_file=~/folder1/s4/PractRole/files/Target.pem

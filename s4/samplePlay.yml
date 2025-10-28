@@ -1,0 +1,6 @@
+---
+- name: Install Nginx on servers
+  hosts: all:!localhost
+  become: yes
+  roles:
+    - PractRole

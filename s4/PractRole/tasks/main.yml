@@ -1,0 +1,15 @@
+---
+# tasks file for PractRole
+# Written by S Venkat
+- name: Install Nginx on Ubuntu Servers
+  apt:
+    name: nginx
+    state: present
+    update_cache: yes
+  when: ansible_distribution == "Ubuntu"
+
+- name: Install Nginx on AmzLinux Servers
+  yum:
+    name: nginx
+    state: present
+  when: ansible_distribution == "Amazon"

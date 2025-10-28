@@ -1,0 +1,24 @@
+---
+- name: Install Sysstat package and Create a user
+  hosts: all
+  become: yes
+  tasks:
+    - name: Install systat package
+      ansible.builtin.package:
+        name: sysstat
+        state: present
+    - name: Create a user devops admin
+      ansible.builtin.user:
+        name: devops_admin
+        shell: /bin/bash
+        group: "{{ 'sudo' if ansible_facts['os_family'] == 'Debian' else 'wheel' }}"
+        state: present
+    #    - name: Install on Amazon Linux machine
+    # ansible.builtin.yum:
+    #   name: sysstat
+    #   state: present
+    # when: ansible_distribution == "Amazon"
+    #- name: Install on Ubuntu machines
+    # ansible.builtin.apt:
+    #   name: sysstat
+    #   state: present

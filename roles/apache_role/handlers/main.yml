@@ -1,0 +1,17 @@
+---
+# handlers file for apache_role
+#
+# Handler for apache2 / httpd 
+- name: Restart Apache2 / httpd 
+  become: yes
+  service:
+    name: apache2
+    state: restarted
+  when: ansible_distribution == "Ubuntu"
+
+- name: Restart Apache2 / httpd 
+  become: yes
+  service:
+    name: httpd
+    state: restarted
+  when: ansible_distribution == "Amazon"

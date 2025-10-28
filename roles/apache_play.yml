@@ -1,0 +1,5 @@
+---
+- name: Install Apache on Servers
+  hosts: all
+  roles:
+    - apache_role
